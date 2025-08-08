@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Fashion Selector</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fceabb, #f8b500);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #6a1b9a;
+    }
+
+    select, button {
+      margin: 1rem;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #999;
+      min-width: 200px;
+    }
+
+    button {
+      background-color: #6a1b9a;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #4a0072;
+    }
+
+    .section {
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛍️ Smart Fashion Selector</h1>
+
+  <!-- Step 1: Select Category -->
+  <div class="section">
+    <label for="category">Choose Style:</label><br />
+    <select id="category" onchange="showNext()">
+      <option value="">-- Select --</option>
+      <option value="western">Western Wear</option>
+      <option value="traditional">Traditional Wear</option>
+    </select>
+  </div>
+
+  <!-- Step 2: Select Size -->
+  <div class="section" id="sizeSection" style="display:none;">
+    <label for="size">Choose Size:</label><br />
+    <select id="size" onchange="showShopBtn()">
+      <option value="">-- Select --</option>
+      <option value="S">Small (S)</option>
+      <option value="M">Medium (M)</option>
+      <option value="L">Large (L)</option>
+      <option value="XL">Extra Large (XL)</option>
+    </select>
+  </div>
+
+  <!-- Final Button -->
+  <div class="section" id="btnSection" style="display:none;">
+    <button onclick="redirectToShopping()">🛒 Shop Now</button>
+  </div>
+
+  <script>
+    function showNext() {
+      const category = document.getElementById("category").value;
+      document.getElementById("sizeSection").style.display = category ? "block" : "none";
+      document.getElementById("btnSection").style.display = "none";
+    }
+
+    function showShopBtn() {
+      const size = document.getElementById("size").value;
+      document.getElementById("btnSection").style.display = size ? "block" : "none";
+    }
+
+    function redirectToShopping() {
+      const category = document.getElementById("category").value;
+      const size = document.getElementById("size").value;
+
+      if (!category || !size) {
+        alert("Please select both category and size.");
+        return;
+      }
+
+      let url = "";
+
+      // Redirect to Amazon or Flipkart with search query
+      if (category === "western") {
+        url = "https://www.amazon.in/s?k=western+wear+for+women+size+" + size;
+      } else if (category === "traditional") {
+        url = "https://www.flipkart.com/search?q=traditional+wear+size+" + size;
+      }
+
+      // Open in new tab
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
